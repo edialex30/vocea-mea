@@ -3,8 +3,10 @@
 <head>
 <meta charset="utf-8">
 <title>Vocea mea</title>
-<meta name="claude:search" content="Aplicație de comunicare în română pentru telefon. La început se alege una din șapte combinații de culori. Ecranul are două jumătăți, stânga și dreapta, cu litere și cuvinte. Cel care scrie întoarce puțin capul spre partea dorită, iar însoțitorul atinge acea parte până rămâne o literă sau un cuvânt. Textul ales rămâne sus și este rostit la final. Tablă de litere, comunicare augmentativă, AAC.">
+<meta name="claude:search" content="Aplicație de comunicare în română pentru telefon. La început se alege una din șapte combinații de culori. Ecranul are două jumătăți, stânga și dreapta, cu litere mari. Cel care scrie întoarce puțin capul spre partea dorită, iar însoțitorul atinge acea parte până rămâne o singură literă. Textul ales rămâne sus și este rostit la final. Tablă de litere, comunicare augmentativă, AAC.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Vocea mea">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0c0c0e);--ink:light-dark(#111,#f6f6f6);--soft:light-dark(#5a5a60,#b4b4bc);--line:light-dark(#d5d5da,#3a3a42)}
 /* Combinații de culori: l/r = jumătăți, lt/rt = literele de pe ele */
@@ -20,28 +22,28 @@
 :root[data-pal=marocrem]{color-scheme:light;--bg:#fcf6ea;--ink:#3a2412;--soft:#6b5544;--line:#d8c7a8}
 :root[data-pal=negrugri]{--ink:#f1e6d0;--soft:#b9b09f}
 *{box-sizing:border-box;min-width:0}
-html,body{height:100%}
+html,body{height:100%}body{height:100dvh}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 "Atkinson Hyperlegible",Verdana,system-ui,sans-serif;display:flex;flex-direction:column;overflow:hidden;touch-action:manipulation;-webkit-user-select:none;user-select:none}
 button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
 :focus-visible{outline:4px solid #e0115f;outline-offset:-4px}
 main :focus-visible{outline-color:currentColor}
-header{padding:10px 16px 8px;flex:none}
+header{padding:6px 14px 6px;flex:none}
 #msg{font-size:clamp(22px,6.2vw,34px);line-height:1.2;font-weight:700;min-height:1.2em;max-height:3.6em;overflow-y:auto;overflow-wrap:anywhere}
-#msg.empty{color:var(--soft);font-weight:400}
+#msg.empty{color:var(--soft);font-weight:400;font-size:20px}
 #cur{display:flex;flex-wrap:wrap;align-items:center;gap:5px;min-height:42px;margin-top:6px}
 #cur b{min-width:32px;padding:0 6px;height:38px;display:grid;place-items:center;border:2px solid var(--ink);border-radius:6px;font-size:23px}
 #cur i{width:32px;height:38px;border:2px dashed var(--soft);border-radius:6px}
 #cur span{margin-left:auto;color:var(--soft);font-size:21px;letter-spacing:4px}
+header.one{display:flex;gap:12px;align-items:center}header.one #msg{flex:1}header.one #cur{margin:0;flex-wrap:nowrap}
 main{flex:1;display:grid;grid-template-columns:1fr 1fr;min-height:0;gap:4px;border-block:2px solid var(--line)}
-main button{border:0;border-radius:0;padding:8px 6px 10px;display:flex;flex-direction:column;overflow:hidden;font-weight:700}
+main button{border:0;border-radius:0;padding:4px 2px 6px;display:flex;flex-direction:column;overflow:hidden;font-weight:700}
 #L{background:var(--l);color:var(--lt)}#R{background:var(--r);color:var(--rt)}
 main button:active,main button.hit{filter:brightness(.72)}
-main .dir{flex:none;font-size:16px;line-height:1.3;width:100%;display:flex;align-items:center;justify-content:center;gap:8px}
-main .dir em{font-style:normal;font-size:30px;line-height:1}
 main .box{flex:1;width:100%;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:.1em;overflow:hidden;font-size:60px;line-height:1.12}
 main .w{font-size:.66em;white-space:nowrap;padding:.08em 0}
-main .g{display:grid;justify-items:center;gap:.14em .3em}
+main .g{display:grid;justify-items:center;justify-content:space-evenly;gap:.08em .24em;line-height:.95}
 main .a{font-size:.5em;line-height:1.15;padding:.2em 0}
+main .a.small{font-size:19px;padding:5px 0}
 footer{flex:none;display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:8px;padding:8px 12px max(8px,env(safe-area-inset-bottom,0px))}
 footer button,dialog button{min-height:50px;border:2px solid var(--ink);border-radius:8px;background:var(--bg);font-weight:700}
 footer button:disabled{opacity:.35}
@@ -82,8 +84,8 @@ textarea{width:100%;min-height:84px;font:inherit;font-size:17px;padding:10px;bor
   <div id="cur"></div>
 </header>
 <main>
-  <button id="L" type="button"><div class="dir"><em>←</em> stânga</div><div class="box"></div></button>
-  <button id="R" type="button"><div class="dir">dreapta <em>→</em></div><div class="box"></div></button>
+  <button id="L" type="button"><div class="box"></div></button>
+  <button id="R" type="button"><div class="box"></div></button>
 </main>
 <footer>
   <button id="undo" type="button">Înapoi</button>
@@ -103,7 +105,7 @@ textarea{width:100%;min-height:84px;font:inherit;font-size:17px;padding:10px;bor
   <h2>Cum se folosește</h2>
   <ol>
     <li>Stai lângă persoana care scrie, nu în fața ei. Amândoi vedeți ecranul din aceeași parte.</li>
-    <li>Ea caută litera sau cuvântul dorit și întoarce puțin capul spre partea în care se află.</li>
+    <li>Ea caută litera dorită și întoarce puțin capul spre partea în care se află.</li>
     <li>Atinge acea parte. Grupul se împarte din nou, până rămâne o singură alegere.</li>
     <li>Ai atins greșit? Apasă „Înapoi”. Fiecare apăsare anulează o mișcare.</li>
   </ol>
@@ -112,8 +114,9 @@ textarea{width:100%;min-height:84px;font:inherit;font-size:17px;padding:10px;bor
   <h2>Mesaje spuse</h2>
   <div id="hist"></div>
   <h2>Cuvintele noastre</h2>
-  <label for="own">Nume, locuri și expresii, despărțite prin virgulă. Vor fi sugerate mai repede.</label>
+  <label for="own">Nume, locuri și expresii, despărțite prin virgulă. Literele lor vor fi găsite mai repede.</label>
   <textarea id="own" autocomplete="off" spellcheck="false"></textarea>
+  <label class="ck"><input type="checkbox" id="sugg"> Arată și cuvinte întregi. Se scrie mai repede, dar literele sunt mai mici</label>
   <h2>Voce</h2>
   <p id="warn" hidden>Telefonul nu are instalată o voce în română, deci textul poate suna greșit sau deloc. Se adaugă din setările telefonului, la „Text în vorbire”.</p>
   <label class="ck"><input type="checkbox" id="sayPick"> Spune fiecare literă și cuvânt ales</label>
@@ -161,7 +164,7 @@ function buildVocab(own,learn){ // own: cuvinte adăugate de familie; learn: {cu
   for(const v of vocab)for(let i=0;i<v.n.length-1;i++){const p=pairs[v.n[i]]??={};p[v.n[i+1]]=(p[v.n[i+1]]||0)+v.f}
 }
 // Lista de opțiuni, în ordine: cuvinte sugerate, A-Z, terminare, ștergere. Fiecare are o pondere.
-function makeItems(words,prefix,learn2={}){
+function makeItems(words,prefix,learn2={},sugg=true){ // sugg: arată și cuvinte întregi
   const boost=new Map();
   const keys=words.length?[lastWords(words,1),lastWords(words,2)]:[''];
   for(const k of new Set(keys)){(NEXT[k]||'').split('|').forEach((w,i)=>w&&boost.set(w.toLowerCase(),(boost.get(w.toLowerCase())||0)+.5/(i+2)));
@@ -170,8 +173,8 @@ function makeItems(words,prefix,learn2={}){
   const c=vocab.filter(v=>v.n.startsWith(prefix)&&!(prefix===''&&v.w.toLowerCase()===prev)).map(v=>({...v,p:v.f+(boost.get(v.w.toLowerCase())||0)}));
   const tot=c.reduce((s,v)=>s+v.p,0);
   c.sort((a,b)=>b.p-a.p);
-  const top=c.slice(0,3).filter(v=>v.p/tot>=.035||v.n===prefix);
-  const exact=c.find(v=>v.n===prefix);if(prefix&&exact&&!top.includes(exact))top[Math.min(2,top.length)]=exact;
+  const top=!sugg?[]:c.slice(0,3).filter(v=>v.p/tot>=.035||v.n===prefix);
+  const exact=c.find(v=>v.n===prefix);if(sugg&&prefix&&exact&&!top.includes(exact))top[Math.min(2,top.length)]=exact;
   const conf=tot?.86*tot/(tot+.004):0; // cât ne bazăm pe dicționar
   const next={};for(const v of c)if(!top.includes(v)&&v.n.length>prefix.length)next[v.n[prefix.length]]=(next[v.n[prefix.length]]||0)+v.p;
   const pr=pairs[prefix.slice(-1)]||{},prs=Object.values(pr).reduce((a,b)=>a+b,0);
@@ -180,17 +183,18 @@ function makeItems(words,prefix,learn2={}){
     const uni=UNI[a]/uniSum,bi=prefix&&prs?.6*(pr[a]||0)/prs+.4*uni:uni;
     items.push({t:'l',v:a,p:(tot?conf*(next[a]||0)/tot:0)+(1-conf)*(.85*bi+.15/26)});
   }
-  if(prefix)items.push({t:'done',v:'gata cuvântul',p:.03+(1-conf)*.12});
+  if(prefix)items.push({t:'done',v:'gata cuvântul',w:exact?.w||prefix,p:.03+(1-conf)*.12+(!sugg&&exact?conf*exact.p/tot:0)}); // w: forma cu diacritice
   else if(words.length)items.push({t:'speak',v:'spune mesajul',p:words.length>1?.14:.06});
   if(prefix||words.length)items.push({t:'del',v:prefix?'șterge litera':'șterge cuvântul',p:.03});
   return items;
 }
 // Arborele care păstrează ordinea alfabetică și cere, în medie, cele mai puține mișcări.
 function makeTree(items){
-  const n=items.length,P=[0];items.forEach((x,i)=>P.push(P[i]+Math.max(x.p,.002)));
+  const n=items.length,P=[0],big=n>15&&!items.some(x=>x.t==='w'); // big: cel mult 15 alegeri pe o parte, ca literele să rămână mari
+  items.forEach((x,i)=>P.push(P[i]+Math.max(x.p,.002)));
   const C=Array.from({length:n},()=>Array(n).fill(0)),K=Array.from({length:n},()=>Array(n).fill(0));
   for(let len=2;len<=n;len++)for(let i=0,j;(j=i+len-1)<n;i++){
-    let b=Infinity,k0=i;for(let k=i;k<j;k++){const c=C[i][k]+C[k+1][j];if(c<b){b=c;k0=k}}
+    let b=Infinity,k0=i;for(let k=i;k<j;k++){if(big&&len===n&&Math.max(k-i+1,j-k)>15)continue;const c=C[i][k]+C[k+1][j];if(c<b){b=c;k0=k}}
     C[i][j]=b+P[j+1]-P[i];K[i][j]=k0}
   return K;
 }
@@ -205,7 +209,7 @@ function sentence(words){let s=words.join(' ').trim();if(!s)return'';s=s[0].toUp
 {
 const $=i=>document.getElementById(i),KEY='scrie-cu-capul';
 const load=k=>{try{return JSON.parse(localStorage.getItem(KEY+k))}catch{return null}},store=(k,v)=>{try{localStorage.setItem(KEY+k,JSON.stringify(v))}catch{}};
-const set={sayPick:true,sayGroups:false,rate:.9,own:'',pal:'rosu',...load('-set')};
+const set={sayPick:true,sayGroups:false,rate:.9,own:'',pal:'rosu',sugg:false,...load('-set')};
 const mem={hist:[],learn:{},learn2:{},...load('-mem')};
 let s={words:[],prefix:'',path:'',end:false,...load('-now')},undo=load('-undo')||[],items=[],seg,lastTap=0;
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
@@ -223,20 +227,24 @@ function fill(btn,list){
   const box=btn.querySelector('.box');box.textContent='';
   list.filter(x=>x.t==='w').forEach(x=>box.append(el('div','w',x.v)));
   const L=list.filter(x=>x.t==='l');
-  if(L.length){const g=el('div','g'),cols=L.length<3?1:L.length<9?2:3;g.style.gridTemplateColumns=`repeat(${cols},1fr)`;L.forEach(x=>g.append(el('span','',x.v.toUpperCase())));box.append(g)}
-  list.filter(x=>!'wl'.includes(x.t)).forEach(x=>box.append(el('div','a',x.v)));
-  let f=Math.min(130,box.clientWidth*.7);
-  for(;f>16;f-=3){box.style.fontSize=f+'px';if(box.scrollHeight<=box.clientHeight&&box.scrollWidth<=box.clientWidth)break}
+  let g;if(L.length){g=el('div','g');L.forEach(x=>g.append(el('span','',x.v.toUpperCase())));box.append(g)}
+  list.filter(x=>!'wl'.includes(x.t)).forEach(x=>box.append(el('div',g?'a small':'a',x.v)));
+  // Cele mai mari litere care încap: încearcă 1-4 coloane
+  const fits=(c,f)=>{if(g)g.style.gridTemplateColumns=`repeat(${c},max-content)`;box.style.fontSize=f+'px';return box.scrollHeight<=box.clientHeight&&box.scrollWidth<=box.clientWidth};
+  let bc=1,bf=14;
+  for(let c=1;c<=(g?Math.min(4,L.length):1);c++){const mn=Math.ceil(bf*1.08);if(!fits(c,mn))continue;let lo=mn,hi=170;while(lo<hi){const m=Math.ceil((lo+hi)/2);if(fits(c,m))lo=m;else hi=m-1}bf=lo;bc=c}
+  fits(bc,bf);
   btn.setAttribute('aria-label',(btn.id==='L'?'Stânga: ':'Dreapta: ')+list.map(x=>x.v).join(', '));
 }
 const groupText=l=>{const w=l.filter(x=>x.t!=='l').map(x=>x.v),a=l.filter(x=>x.t==='l').map(x=>x.v);return[...w,a.length>4?`de la ${a[0]} la ${a.at(-1)}`:a.join(', ')].filter(Boolean).join(', ')};
 function draw(){
-  items=s.end?[{t:'new',v:'mesaj nou',p:.5},{t:'cont',v:'mai scriu',p:.5}]:makeItems(s.words,s.prefix,mem.learn2);
+  items=s.end?[{t:'new',v:'mesaj nou',p:.5},{t:'cont',v:'mai scriu',p:.5}]:makeItems(s.words,s.prefix,mem.learn2,set.sugg);
   seg=descend(items,s.path);
-  const m=$('msg');m.textContent=s.words.length?(s.end?sentence(s.words):s.words.join(' ').replace(/^./,c=>c.toUpperCase())):'Întoarce capul spre partea în care e litera';
+  const m=$('msg');m.textContent=s.words.length?(s.end?sentence(s.words):s.words.join(' ').replace(/^./,c=>c.toUpperCase())):'Întoarce capul spre litera dorită';
   m.classList.toggle('empty',!s.words.length);m.scrollTop=m.scrollHeight;
   const c=$('cur');c.textContent='';
   [...s.prefix].forEach(x=>c.append(el('b','',x.toUpperCase())));
+  document.querySelector('header').classList.toggle('one',!s.prefix); // un singur rând cât timp nu e niciun cuvânt început
   if(!s.end)c.append(el('i'));
   if(s.path)c.append(el('span','',[...s.path].map(d=>d==='L'?'←':'→').join('')));
   fill($('L'),items.slice(seg.i,seg.k+1));fill($('R'),items.slice(seg.k+1,seg.j+1));
@@ -248,7 +256,7 @@ const readGroups=q=>{if(set.sayGroups)speak(`Stânga: ${groupText(items.slice(se
 // Acțiuni
 const snap=()=>{undo.push(JSON.stringify(s));if(undo.length>200)undo.shift()};
 function finish(){
-  if(s.prefix){s.words.push(s.prefix);s.prefix=''}
+  if(s.prefix){s.words.push(items.find(x=>x.t==='done')?.w||s.prefix);s.prefix=''}
   s.path='';s.end=true;
   const t=sentence(s.words);
   if(mem.hist[0]?.t!==t){
@@ -262,7 +270,7 @@ function choose(x){
   s.path='';let say=x.v;
   if(x.t==='l')s.prefix+=x.v;
   else if(x.t==='w'){s.words.push(x.v);s.prefix=''}
-  else if(x.t==='done'){say=s.prefix;s.words.push(s.prefix);s.prefix=''}
+  else if(x.t==='done'){say=x.w;s.words.push(x.w);s.prefix=''}
   else if(x.t==='del'){say='șters';if(s.prefix)s.prefix=s.prefix.slice(0,-1);else s.words.pop()}
   else if(x.t==='speak'){finish();return true}
   else if(x.t==='new')s={words:[],prefix:'',path:'',end:false};
@@ -306,7 +314,7 @@ function drawHist(){const h=$('hist');h.textContent='';if(!mem.hist.length)h.app
 $('more').onclick=()=>{drawHist();$('menu').showModal();$('menu').scrollTop=0};
 $('close').onclick=()=>$('menu').close();
 $('menu').addEventListener('close',()=>{rebuild();draw()});
-for(const k of['sayPick','sayGroups']){$(k).checked=set[k];$(k).onchange=()=>{set[k]=$(k).checked;store('-set',set)}}
+for(const k of['sayPick','sayGroups','sugg']){$(k).checked=set[k];$(k).onchange=()=>{set[k]=$(k).checked;store('-set',set)}}
 for(const k of['rate','own']){$(k).value=set[k];$(k).oninput=()=>{set[k]=$(k).value;store('-set',set)}}
 $('test').onclick=()=>speak('Bună ziua. Așa se aude vocea mea.');
 let wake;const keep=async()=>{try{if(document.visibilityState==='visible')wake=await navigator.wakeLock?.request('screen')}catch{}};
