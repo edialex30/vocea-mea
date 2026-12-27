@@ -3,17 +3,28 @@
 <head>
 <meta charset="utf-8">
 <title>Vocea mea</title>
-<meta name="claude:search" content="Aplicație de comunicare în română pentru telefon. Ecranul are două jumătăți, roșie la stânga și albastră la dreapta, cu litere și cuvinte. Cel care scrie întoarce puțin capul spre partea dorită, iar însoțitorul atinge acea parte până rămâne o literă sau un cuvânt. Textul ales rămâne sus și este rostit la final. Tablă de litere, comunicare augmentativă, AAC.">
+<meta name="claude:search" content="Aplicație de comunicare în română pentru telefon. La început se alege una din șapte combinații de culori. Ecranul are două jumătăți, stânga și dreapta, cu litere și cuvinte. Cel care scrie întoarce puțin capul spre partea dorită, iar însoțitorul atinge acea parte până rămâne o literă sau un cuvânt. Textul ales rămâne sus și este rostit la final. Tablă de litere, comunicare augmentativă, AAC.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0c0c0e);--ink:light-dark(#111,#f6f6f6);--soft:light-dark(#5a5a60,#b4b4bc);--line:light-dark(#d5d5da,#3a3a42);--l:#c4122b;--lt:#fff;--r:#1540b8;--rt:#fff}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c0c0e);--ink:light-dark(#111,#f6f6f6);--soft:light-dark(#5a5a60,#b4b4bc);--line:light-dark(#d5d5da,#3a3a42)}
+/* Combinații de culori: l/r = jumătăți, lt/rt = literele de pe ele */
+:root,[data-pal=rosu]{--l:#a8283a;--lt:#fff;--r:#1d4a94;--rt:#fff}
+[data-pal=negrugalben]{--l:#141414;--lt:#ffd83d;--r:#ffd83d;--rt:#141414}
+[data-pal=albastrugalben]{--l:#123a7a;--lt:#fff;--r:#f4cf4d;--rt:#141414}
+[data-pal=negrualb]{--l:#141414;--lt:#f2f2ee;--r:#f2f2ee;--rt:#141414}
+[data-pal=verdecrem]{--l:#1f5a3f;--lt:#f7f1dc;--r:#efe6c8;--rt:#17382a}
+[data-pal=marocrem]{--l:#5a3a22;--lt:#f8ecd6;--r:#f0dfc0;--rt:#3a2412}
+[data-pal=negrugri]{--l:#17171a;--lt:#f1e6d0;--r:#3d4957;--rt:#f1e6d0}
+:root[data-pal=negrugalben],:root[data-pal=albastrugalben],:root[data-pal=negrualb],:root[data-pal=negrugri]{color-scheme:dark}
+:root[data-pal=verdecrem]{color-scheme:light;--bg:#fbf8ec;--ink:#17382a;--soft:#4a6156;--line:#cfc8ab}
+:root[data-pal=marocrem]{color-scheme:light;--bg:#fcf6ea;--ink:#3a2412;--soft:#6b5544;--line:#d8c7a8}
+:root[data-pal=negrugri]{--ink:#f1e6d0;--soft:#b9b09f}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 "Atkinson Hyperlegible",Verdana,system-ui,sans-serif;display:flex;flex-direction:column;overflow:hidden;touch-action:manipulation;-webkit-user-select:none;user-select:none}
 button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
 :focus-visible{outline:4px solid #e0115f;outline-offset:-4px}
-main :focus-visible{outline-color:#fff}
+main :focus-visible{outline-color:currentColor}
 header{padding:10px 16px 8px;flex:none}
 #msg{font-size:clamp(22px,6.2vw,34px);line-height:1.2;font-weight:700;min-height:1.2em;max-height:3.6em;overflow-y:auto;overflow-wrap:anywhere}
 #msg.empty{color:var(--soft);font-weight:400}
@@ -21,7 +32,7 @@ header{padding:10px 16px 8px;flex:none}
 #cur b{min-width:32px;padding:0 6px;height:38px;display:grid;place-items:center;border:2px solid var(--ink);border-radius:6px;font-size:23px}
 #cur i{width:32px;height:38px;border:2px dashed var(--soft);border-radius:6px}
 #cur span{margin-left:auto;color:var(--soft);font-size:21px;letter-spacing:4px}
-main{flex:1;display:grid;grid-template-columns:1fr 1fr;min-height:0}
+main{flex:1;display:grid;grid-template-columns:1fr 1fr;min-height:0;gap:4px;border-block:2px solid var(--line)}
 main button{border:0;border-radius:0;padding:8px 6px 10px;display:flex;flex-direction:column;overflow:hidden;font-weight:700}
 #L{background:var(--l);color:var(--lt)}#R{background:var(--r);color:var(--rt)}
 main button:active,main button.hit{filter:brightness(.72)}
@@ -42,16 +53,27 @@ h1{font-size:26px;margin:0;line-height:1.1}h2{font-size:20px;margin:12px 0 0}
 dialog button{padding:0 16px}
 p,ol{margin:0}ol{padding-left:22px;display:grid;gap:6px}
 label.ck{display:flex;gap:12px;align-items:center;min-height:44px}
-input[type=checkbox]{width:26px;height:26px;flex:none;accent-color:var(--r)}
-input[type=range]{width:100%;height:44px;accent-color:var(--r)}
+input[type=checkbox]{width:26px;height:26px;flex:none;accent-color:var(--ink)}
+input[type=range]{width:100%;height:44px;accent-color:var(--ink)}
 textarea{width:100%;min-height:84px;font:inherit;font-size:17px;padding:10px;border:2px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);user-select:text;-webkit-user-select:text}
 #hist{display:grid;gap:0}
 #hist button{border:0;border-bottom:1px solid var(--line);border-radius:0;text-align:left;padding:10px 0;font-size:18px;overflow-wrap:anywhere}
 #hist small{display:block;color:var(--soft);font-weight:400;font-size:14px}
+#start .in{min-height:100%;grid-template-rows:auto auto 1fr auto;gap:12px;padding-bottom:0}
+#start h1{outline:0}
+#pals{display:grid;gap:4px;grid-auto-rows:minmax(46px,1fr)}
+#start #pals button{border:3px solid transparent;border-radius:12px;padding:3px;background:none}
+#start #pals button[aria-checked=true]{border-color:var(--ink)}
+#pals div{height:100%;display:grid;grid-template-columns:1fr 1fr;position:relative;border-radius:7px;overflow:hidden;box-shadow:0 0 0 1px var(--line);font-size:21px}
+#pals div span{display:grid;place-items:center;background:var(--l);color:var(--lt)}
+#pals div span+span{background:var(--r);color:var(--rt)}
+#pals [aria-checked=true] div::after{content:"✓";position:absolute;inset:0;margin:auto;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--bg);color:var(--ink);font-size:20px}
+.bar{position:sticky;bottom:0;background:var(--bg);padding:4px 0 max(14px,env(safe-area-inset-bottom,0px))}
+#start #begin{width:100%;min-height:60px;font-size:22px;background:var(--ink);color:var(--bg)}
 .note{color:var(--soft);font-size:15px}
 #warn{border:2px solid #e0115f;border-radius:8px;padding:10px}
 [hidden]{display:none!important}
-@media(orientation:landscape) and (max-height:500px){header{display:flex;gap:16px;align-items:center;padding-block:4px}#msg{flex:1;max-height:2.4em}#cur{margin:0}footer{padding-block:4px}footer button{min-height:44px}}
+@media(orientation:landscape) and (max-height:500px){header{display:flex;gap:16px;align-items:center;padding-block:4px}#msg{flex:1;max-height:2.4em}#cur{margin:0}footer{padding-block:4px}footer button{min-height:44px}#pals{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
@@ -69,6 +91,13 @@ textarea{width:100%;min-height:84px;font:inherit;font-size:17px;padding:10px;bor
   <button id="more" type="button">Meniu</button>
 </footer>
 
+<dialog id="start" aria-labelledby="hello"><div class="in">
+  <h1 id="hello" tabindex="-1" autofocus>Alege culorile</h1>
+  <p>Arată-i ecranul și atinge pe rând combinațiile. Păstreaz-o pe cea la care se uită cel mai ușor.</p>
+  <div id="pals" role="radiogroup" aria-labelledby="hello"></div>
+  <div class="bar"><button id="begin" type="button">Începe</button></div>
+</div></dialog>
+
 <dialog id="menu"><div class="in">
   <div class="top"><h1>Meniu</h1><button id="close" type="button">Închide</button></div>
   <h2>Cum se folosește</h2>
@@ -79,6 +108,7 @@ textarea{width:100%;min-height:84px;font:inherit;font-size:17px;padding:10px;bor
     <li>Ai atins greșit? Apasă „Înapoi”. Fiecare apăsare anulează o mișcare.</li>
   </ol>
   <p class="note">Nu există limită de timp. Vă puteți opri oricând, textul rămâne pe ecran. Aplicația nu înlocuiește soneria sau chemarea personalului medical.</p>
+  <button id="colors" type="button">Schimbă culorile</button>
   <h2>Mesaje spuse</h2>
   <div id="hist"></div>
   <h2>Cuvintele noastre</h2>
@@ -175,7 +205,7 @@ function sentence(words){let s=words.join(' ').trim();if(!s)return'';s=s[0].toUp
 {
 const $=i=>document.getElementById(i),KEY='scrie-cu-capul';
 const load=k=>{try{return JSON.parse(localStorage.getItem(KEY+k))}catch{return null}},store=(k,v)=>{try{localStorage.setItem(KEY+k,JSON.stringify(v))}catch{}};
-const set={sayPick:true,sayGroups:false,rate:.9,own:'',...load('-set')};
+const set={sayPick:true,sayGroups:false,rate:.9,own:'',pal:'rosu',...load('-set')};
 const mem={hist:[],learn:{},learn2:{},...load('-mem')};
 let s={words:[],prefix:'',path:'',end:false,...load('-now')},undo=load('-undo')||[],items=[],seg,lastTap=0;
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
@@ -251,7 +281,24 @@ function go(d){
 $('L').onclick=()=>go('L');$('R').onclick=()=>go('R');
 $('undo').onclick=()=>{if(!undo.length)return;s=JSON.parse(undo.pop());synth?.cancel();draw();readGroups()};
 $('say').onclick=()=>{if(s.end)speak(sentence(s.words));else{snap();finish();draw()}};
-addEventListener('keydown',e=>{if($('menu').open||e.repeat)return;if(e.key==='ArrowLeft')go('L');else if(e.key==='ArrowRight')go('R');else if(e.key==='Backspace')$('undo').click();else return;e.preventDefault()});
+addEventListener('keydown',e=>{if(document.querySelector('dialog[open]')||e.repeat)return;if(e.key==='ArrowLeft')go('L');else if(e.key==='ArrowRight')go('R');else if(e.key==='Backspace')$('undo').click();else return;e.preventDefault()});
+
+// Culori, la fiecare pornire
+const PALS={rosu:['Roșu','Albastru'],negrugalben:['Negru','Galben'],albastrugalben:['Albastru','Galben'],negrualb:['Negru','Alb'],verdecrem:['Verde','Crem'],marocrem:['Maro','Crem'],negrugri:['Negru','Gri']};
+function usePal(k){
+  if(!Object.hasOwn(PALS,k))k='rosu';
+  set.pal=k;document.documentElement.dataset.pal=k;
+  for(const b of $('pals').children)b.setAttribute('aria-checked',b.dataset.k===k);
+}
+for(const k in PALS){
+  const b=el('button'),d=el('div');b.type='button';b.dataset.k=k;d.dataset.pal=k;b.setAttribute('role','radio');b.setAttribute('aria-label',PALS[k].join(' și ').toLowerCase());
+  PALS[k].forEach(x=>d.append(el('span','',x)));b.append(d);b.onclick=()=>{usePal(k);store('-set',set)};$('pals').append(b);
+}
+const showStart=()=>{$('start').showModal();$('start').scrollTop=0};
+$('begin').onclick=()=>$('start').close();
+$('start').addEventListener('close',()=>{lastTap=performance.now();draw()});
+$('colors').onclick=()=>{$('menu').close();showStart()};
+usePal(set.pal);
 
 // Meniu
 function drawHist(){const h=$('hist');h.textContent='';if(!mem.hist.length)h.append(el('p','note','Aici apar mesajele, după ce sunt rostite. Se păstrează doar pe acest telefon.'));
@@ -264,7 +311,7 @@ for(const k of['rate','own']){$(k).value=set[k];$(k).oninput=()=>{set[k]=$(k).va
 $('test').onclick=()=>speak('Bună ziua. Așa se aude vocea mea.');
 let wake;const keep=async()=>{try{if(document.visibilityState==='visible')wake=await navigator.wakeLock?.request('screen')}catch{}};
 addEventListener('visibilitychange',keep);addEventListener('pointerdown',()=>{if(!wake||wake.released)keep()});
-rebuild();draw();
+rebuild();draw();showStart();
 const ro=new ResizeObserver(()=>draw());ro.observe(document.querySelector('main'));
 }
 </script>
