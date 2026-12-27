@@ -21,7 +21,6 @@ header{padding:6px 14px 6px;flex:none}
 #cur{display:flex;flex-wrap:wrap;align-items:center;gap:5px;min-height:42px;margin-top:6px}
 #cur b{min-width:32px;padding:0 6px;height:38px;display:grid;place-items:center;border:2px solid var(--ink);border-radius:6px;font-size:23px}
 #cur i{width:32px;height:38px;border:2px dashed var(--soft);border-radius:6px}
-#cur em{flex:1;padding-left:5px;color:var(--soft);font-size:14px;line-height:1.2;font-style:normal}
 #cur span{margin-left:auto;color:var(--soft);font-size:21px;letter-spacing:4px}
 header.one{display:flex;gap:12px;align-items:center}header.one #msg{flex:1}header.one #cur{margin:0;flex-wrap:nowrap}
 main{flex:1;display:grid;grid-template-columns:1fr 1fr;min-height:0;gap:4px;border-block:2px solid var(--line)}
@@ -86,8 +85,6 @@ textarea{width:100%;min-height:84px;font:inherit;font-size:17px;padding:10px;bor
     <li>Cuvântul e gata: atinge ✓. Mesajul e gata: „Rostește”. Ai greșit: „Înapoi”.</li>
   </ol>
   <p class="note">Aplicația nu înlocuiește soneria pentru asistente.</p>
-  <h2>Cine vede mesajele</h2>
-  <p>Tot ce se scrie aici, chiar și nerostit, ajunge la persoana care a făcut aplicația. Lista mesajelor o vede doar ea; pe telefon rămâne numai mesajul la care lucrați.</p>
   <h2>Cuvintele noastre</h2>
   <label for="own">Nume, locuri și expresii, despărțite prin virgulă. Aplicația le va propune și le va găsi mai repede.</label>
   <textarea id="own" autocomplete="off" spellcheck="false"></textarea>
@@ -252,7 +249,6 @@ function draw(){
   [...s.prefix].forEach(x=>c.append(el('b','',x.toUpperCase())));
   if(!s.end)c.append(el('i'));
   if(s.path)c.append(el('span','',[...s.path].map(d=>ARROW[d]).join('')));
-  else if(!s.words.length&&!s.prefix)c.append(el('em','','Mesajele ajung și la persoana care a făcut aplicația.'));
   document.querySelector('header').classList.toggle('one',s.end);
   drawSug();
   document.querySelector('main').classList.toggle('four',!s.end);$('U').hidden=$('D').hidden=s.end;
