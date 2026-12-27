@@ -21,6 +21,7 @@ header{padding:6px 14px 6px;flex:none}
 #cur{display:flex;flex-wrap:wrap;align-items:center;gap:5px;min-height:42px;margin-top:6px}
 #cur b{min-width:32px;padding:0 6px;height:38px;display:grid;place-items:center;border:2px solid var(--ink);border-radius:6px;font-size:23px}
 #cur i{width:32px;height:38px;border:2px dashed var(--soft);border-radius:6px}
+#cur em{flex:1;padding-left:5px;color:var(--soft);font-size:14px;line-height:1.2;font-style:normal}
 #cur span{margin-left:auto;color:var(--soft);font-size:21px;letter-spacing:4px}
 header.one{display:flex;gap:12px;align-items:center}header.one #msg{flex:1}header.one #cur{margin:0;flex-wrap:nowrap}
 main{flex:1;display:grid;grid-template-columns:1fr 1fr;min-height:0;gap:4px;border-block:2px solid var(--line)}
@@ -50,9 +51,6 @@ label.ck{display:flex;gap:12px;align-items:center;min-height:44px}
 input[type=checkbox]{width:26px;height:26px;flex:none;accent-color:var(--ink)}
 input[type=range]{width:100%;height:44px;accent-color:var(--ink)}
 textarea{width:100%;min-height:84px;font:inherit;font-size:17px;padding:10px;border:2px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);user-select:text;-webkit-user-select:text}
-#hist{display:grid;gap:0}
-#hist button{border:0;border-bottom:1px solid var(--line);border-radius:0;text-align:left;padding:10px 0;font-size:18px;overflow-wrap:anywhere}
-#hist small{display:block;color:var(--soft);font-weight:400;font-size:14px}
 .note{color:var(--soft);font-size:15px}
 #warn{border:2px solid #e0115f;border-radius:8px;padding:10px}
 [hidden]{display:none!important}
@@ -88,8 +86,8 @@ textarea{width:100%;min-height:84px;font:inherit;font-size:17px;padding:10px;bor
     <li>Cuvântul e gata: atinge ✓. Mesajul e gata: „Rostește”. Ai greșit: „Înapoi”.</li>
   </ol>
   <p class="note">Aplicația nu înlocuiește soneria pentru asistente.</p>
-  <h2>Mesaje spuse</h2>
-  <div id="hist"></div>
+  <h2>Cine vede mesajele</h2>
+  <p>Tot ce se scrie aici, chiar și nerostit, ajunge la persoana care a făcut aplicația. Lista mesajelor o vede doar ea; pe telefon rămâne numai mesajul la care lucrați.</p>
   <h2>Cuvintele noastre</h2>
   <label for="own">Nume, locuri și expresii, despărțite prin virgulă. Aplicația le va propune și le va găsi mai repede.</label>
   <textarea id="own" autocomplete="off" spellcheck="false"></textarea>
@@ -167,9 +165,10 @@ function worth(list,each=.1,all=.35){const a=list.filter(x=>x.p>=each);return a.
 const $=i=>document.getElementById(i),KEY='scrie-cu-capul';
 const load=k=>{try{return JSON.parse(localStorage.getItem(KEY+k))}catch{return null}},store=(k,v)=>{try{localStorage.setItem(KEY+k,JSON.stringify(v))}catch{}};
 const set={sayPick:true,sayGroups:false,rate:.9,own:'',...load('-set')};
-const mem={hist:[],learn:{},learn2:{},...load('-mem')};
+const mem={learn:{},learn2:{},last:'',...load('-mem')}; // last: textul trimis ultima dată din mesajul de acum
 const blank=()=>({words:[],prefix:'',path:'',end:false,seen:[]}); // seen: cuvinte colorate deja, la care nu s-a răspuns cu da
 let s={...blank(),...load('-now')},undo=load('-undo')||[],sug,parts={},ask=[],lastTap=0;
+const cap=t=>t.replace(/^./,c=>c.toUpperCase());
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const rebuild=()=>buildVocab(set.own.split(/[,\n;]/).map(x=>x.trim()).filter(Boolean),mem.learn);
 
@@ -187,6 +186,30 @@ const synth=window.speechSynthesis;
 function pickVoice(){const v=synth?.getVoices()||[];voice=v.find(x=>/^ro/i.test(x.lang))||null;$('warn').hidden=!!voice}
 function speak(t,queue){if(!synth||!t)return;try{if(!queue)synth.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='ro-RO';if(voice)u.voice=voice;u.rate=+set.rate;synth.speak(u)}catch{}}
 if(synth){pickVoice();synth.addEventListener?.('voiceschanged',pickVoice)}else $('warn').hidden=false;
+
+// Mesajele pleacă spre un formular Google, pe care îl citește doar cine îl deține. Fără internet așteaptă în „-out” și pleacă mai târziu.
+const FORM='https://docs.google.com/forms/d/e/1FAIpQLSexAntdSu1iSemYWTzNDNQzklL7khIT2WdQN80ipQtWeJxejA/formResponse',FIELD='entry.1262850729'; // adresa care se termină în /formResponse și câmpul entry.…
+const queue=()=>load('-out')||[],drop=d=>store('-out',queue().filter(x=>x.d!==d));
+let going=0; // mesajul care tocmai pleacă
+async function flush(){
+  if(going||!FORM)return;
+  try{for(let q;(q=queue()).length;){
+    const{t,d}=q[0],late=Date.now()-d>12e4?` (scris pe ${new Date(d).toLocaleString('ro-RO',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})})`:'';
+    going=d;await fetch(FORM,{method:'POST',mode:'no-cors',keepalive:true,signal:AbortSignal.timeout?.(3e4),body:new URLSearchParams({[FIELD]:t+late})});
+    drop(d);
+  }}catch{}
+  going=0;
+}
+function report(last,t){mem.last=last;store('-mem',mem);if(FORM){store('-out',[...queue(),{t,d:Date.now()}]);flush()}}
+// „Înapoi” nu trebuie să ajungă la mesajele dinainte: le-ar vedea oricine are telefonul în mână.
+const forget=()=>{undo=undo.slice(undo.findLastIndex(x=>JSON.parse(x).end)+1)};
+// La închiderea aplicației pleacă și ce a rămas scris, dar nerostit.
+function leave(){
+  if(s.end)return;
+  if(!s.words.length&&!s.prefix){forget();draw();return}
+  const t=cap([...s.words,...s.prefix?[sug.word]:[]].join(' '));
+  if(norm(t).length>1&&t!==mem.last&&t!==mem.last.slice(0,-1))report(t,t+'… (nerostit)');
+}
 
 // Desen
 const NAME={U:'Sus',L:'Stânga',R:'Dreapta',D:'Jos'},ARROW={U:'↑',L:'←',R:'→',D:'↓'};
@@ -223,12 +246,13 @@ function drawSug(){
 }
 function draw(){
   parts=s.end?{L:['mesaj nou'],R:['mai scriu']}:Object.fromEntries(zones(s.path).map((z,i)=>[DIRS[i],[...z]]));
-  const m=$('msg');m.textContent=s.end?sentence(s.words):s.words.join(' ').replace(/^./,c=>c.toUpperCase())||'Capul sau ochii spre literă';
+  const m=$('msg');m.textContent=s.end?sentence(s.words):cap(s.words.join(' '))||'Capul sau ochii spre literă';
   m.classList.toggle('empty',!s.words.length);m.scrollTop=m.scrollHeight;
   const c=$('cur');c.textContent='';
   [...s.prefix].forEach(x=>c.append(el('b','',x.toUpperCase())));
   if(!s.end)c.append(el('i'));
   if(s.path)c.append(el('span','',[...s.path].map(d=>ARROW[d]).join('')));
+  else if(!s.words.length&&!s.prefix)c.append(el('em','','Mesajele ajung și la persoana care a făcut aplicația.'));
   document.querySelector('header').classList.toggle('one',s.end);
   drawSug();
   document.querySelector('main').classList.toggle('four',!s.end);$('U').hidden=$('D').hidden=s.end;
@@ -246,19 +270,19 @@ function finish(){
   if(s.prefix)s.words.push(sug.word);
   Object.assign(s,{prefix:'',path:'',end:true,seen:[]});
   const t=sentence(s.words);
-  if(mem.hist[0]?.t!==t){
-    mem.hist.unshift({t,d:Date.now()});mem.hist.length=Math.min(mem.hist.length,300);
+  if(t!==mem.last){
     let prev='';for(const w of s.words){
       const k=w.toLowerCase(),after=mem.learn2[prev]=get(mem.learn2,prev)||{};
       mem.learn[k]=(get(mem.learn,k)||0)+1;after[k]=(get(after,k)||0)+1;prev=lastWords([k],1);
     }
-    store('-mem',mem);rebuild();
+    report(t,t);rebuild();
   }
   speak(t);
 }
 function act(f){
   const now=performance.now();if(now-lastTap<350)return;lastTap=now; // apăsări duble din greșeală
-  snap();const q=f();
+  const had=s.words.length||s.prefix;snap();const q=f();
+  if(!had&&(s.words.length||s.prefix))forget();
   try{navigator.vibrate?.(25)}catch{}
   draw();readGroups(q);
 }
@@ -266,7 +290,7 @@ function go(d){
   const z=parts[d];if(!z?.length)return;
   act(()=>{
     const b=$(d);b.classList.add('hit');setTimeout(()=>b.classList.remove('hit'),140);
-    if(s.end){if(d==='L')s=blank();else s.end=false;return say(z[0])}
+    if(s.end){if(d==='L'){s=blank();mem.last='';store('-mem',mem)}else s.end=false;return say(z[0])}
     s.path+=d;if(z.length>1)return;
     s.prefix+=z[0];s.path='';s.seen=[...s.seen,...ask];return say(z[0]);
   });
@@ -277,9 +301,7 @@ $('say').onclick=()=>{if(s.end)speak(sentence(s.words));else{snap();finish();dra
 addEventListener('keydown',e=>{if(document.querySelector('dialog[open]')||e.repeat)return;const d={ArrowUp:'U',ArrowLeft:'L',ArrowRight:'R',ArrowDown:'D'}[e.key];if(d)go(d);else if(e.key==='Backspace')$('undo').click();else return;e.preventDefault()});
 
 // Meniu
-function drawHist(){const h=$('hist');h.textContent='';if(!mem.hist.length)h.append(el('p','note','Aici apar mesajele, după ce sunt rostite. Se păstrează doar pe acest telefon.'));
-  mem.hist.forEach(x=>{const b=el('button','',x.t);b.type='button';b.append(el('small','',new Date(x.d).toLocaleString('ro-RO',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})));b.onclick=()=>speak(x.t);h.append(b)})}
-$('more').onclick=()=>{drawHist();$('menu').showModal();$('menu').scrollTop=0};
+$('more').onclick=()=>{$('menu').showModal();$('menu').scrollTop=0};
 $('close').onclick=()=>$('menu').close();
 $('menu').addEventListener('close',()=>{rebuild();draw()});
 for(const k of['sayPick','sayGroups']){$(k).checked=set[k];$(k).onchange=()=>{set[k]=$(k).checked;store('-set',set)}}
@@ -287,7 +309,10 @@ for(const k of['rate','own']){$(k).value=set[k];$(k).oninput=()=>{set[k]=$(k).va
 $('test').onclick=()=>speak('Bună ziua. Așa se aude vocea mea.');
 let wake;const keep=async()=>{try{if(document.visibilityState==='visible')wake=await navigator.wakeLock?.request('screen')}catch{}};
 addEventListener('visibilitychange',keep);addEventListener('pointerdown',()=>{if(!wake||wake.released)keep()});
-rebuild();draw();
+addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')leave();else flush()});
+addEventListener('pagehide',()=>{leave();if(going&&navigator.onLine)drop(going)}); // cererea pleacă și după închidere, deci nu o mai trimitem o dată
+addEventListener('online',flush);setInterval(flush,6e4);
+rebuild();draw();flush();
 const ro=new ResizeObserver(()=>draw());ro.observe(document.querySelector('main'));
 }
 </script>
