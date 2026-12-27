@@ -205,7 +205,7 @@ function leave(){
   if(s.end)return;
   if(!s.words.length&&!s.prefix){forget();draw();return}
   const t=cap([...s.words,...s.prefix?[sug.word]:[]].join(' '));
-  if(norm(t).length>1&&t!==mem.last&&t!==mem.last.slice(0,-1))report(t,t+'… (nerostit)');
+  if(norm(t).length>0&&t!==mem.last&&t!==mem.last.slice(0,-1))report(t,t+'… (nerostit)');
 }
 
 // Desen
