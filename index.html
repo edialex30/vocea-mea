@@ -3,24 +3,12 @@
 <head>
 <meta charset="utf-8">
 <title>Vocea mea</title>
-<meta name="claude:search" content="Aplicație de comunicare în română pentru telefon. La început se alege una din șapte combinații de culori. Cel care scrie face semn spre partea în care se află litera, iar însoțitorul atinge acea parte. Sunt patru variante: în patru direcții, cu capul și ochii, sau doar cu capul la stânga și la dreapta, cu ori fără cuvinte propuse. Textul ales rămâne sus și este rostit la final. Tablă de litere, comunicare augmentativă, AAC.">
+<meta name="claude:search" content="Aplicație de comunicare în română pentru telefon. Cel care scrie face semn cu capul sau cu ochii spre partea în care se află litera, iar însoțitorul atinge acea parte. Sub litere apar cuvinte propuse. Textul ales rămâne sus și este rostit la final. Tablă de litere, comunicare augmentativă, AAC.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Vocea mea">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0c0c0e);--ink:light-dark(#111,#f6f6f6);--soft:light-dark(#5a5a60,#b4b4bc);--line:light-dark(#d5d5da,#3a3a42)}
-/* Combinații de culori: l/r = stânga și dreapta, u = sus și jos, lt/rt/ut = literele de pe ele */
-:root,[data-pal=rosu]{--l:#a8283a;--lt:#fff;--r:#1d4a94;--rt:#fff;--u:var(--bg);--ut:var(--ink)}
-[data-pal=negrugalben]{--l:#141414;--lt:#ffd83d;--r:#ffd83d;--rt:#141414;--u:#363636;--ut:#ffd83d}
-[data-pal=albastrugalben]{--l:#123a7a;--lt:#fff;--r:#f4cf4d;--rt:#141414}
-[data-pal=negrualb]{--l:#141414;--lt:#f2f2ee;--r:#f2f2ee;--rt:#141414;--u:#3c3c3c;--ut:#f2f2ee}
-[data-pal=verdecrem]{--l:#1f5a3f;--lt:#f7f1dc;--r:#efe6c8;--rt:#17382a;--u:#cfe0cf;--ut:#17382a}
-[data-pal=marocrem]{--l:#5a3a22;--lt:#f8ecd6;--r:#f0dfc0;--rt:#3a2412;--u:#dfb988;--ut:#3a2412}
-[data-pal=negrugri]{--l:#17171a;--lt:#f1e6d0;--r:#3d4957;--rt:#f1e6d0;--u:#3a2e22;--ut:#f1e6d0}
-:root[data-pal=negrugalben],:root[data-pal=albastrugalben],:root[data-pal=negrualb],:root[data-pal=negrugri]{color-scheme:dark}
-:root[data-pal=verdecrem]{color-scheme:light;--bg:#fbf8ec;--ink:#17382a;--soft:#4a6156;--line:#cfc8ab}
-:root[data-pal=marocrem]{color-scheme:light;--bg:#fcf6ea;--ink:#3a2412;--soft:#6b5544;--line:#d8c7a8}
-:root[data-pal=negrugri]{--ink:#f1e6d0;--soft:#b9b09f}
+:root{color-scheme:light;--bg:#fff;--ink:#111;--soft:#5a5a60;--line:#d5d5da}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}body{height:100dvh}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 "Atkinson Hyperlegible",Verdana,system-ui,sans-serif;display:flex;flex-direction:column;overflow:hidden;touch-action:manipulation;-webkit-user-select:none;user-select:none}
@@ -37,16 +25,13 @@ header{padding:6px 14px 6px;flex:none}
 header.one{display:flex;gap:12px;align-items:center}header.one #msg{flex:1}header.one #cur{margin:0;flex-wrap:nowrap}
 main{flex:1;display:grid;grid-template-columns:1fr 1fr;min-height:0;gap:4px;border-block:2px solid var(--line)}
 main button{border:0;border-radius:0;padding:4px 5px 6px;display:flex;flex-direction:column;overflow:hidden;font-weight:700}
-#L{background:var(--l);color:var(--lt)}#R{background:var(--r);color:var(--rt)}
-#U,#D{background:var(--u);color:var(--ut)}
+#U,#D{background:var(--bg)}#L{background:#a8283a;color:#fff}#R{background:#1d4a94;color:#fff}
 main.four{grid-template:"u u" minmax(0,22fr) "l r" minmax(0,45fr) "d d" minmax(0,33fr)/1fr 1fr;gap:3px;background:var(--line)}
 main.four #U{grid-area:u}main.four #L{grid-area:l}main.four #R{grid-area:r}main.four #D{grid-area:d}
 main button:active,main button.hit{filter:brightness(.72)}
 main .box{flex:1;width:100%;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:.1em;overflow:hidden;font-size:60px;line-height:1.12}
-main .w{font-size:.66em;white-space:nowrap;padding:.08em 0}
 main .g{display:grid;justify-items:center;justify-content:space-evenly;gap:.08em .24em;line-height:.95;padding-bottom:.17em}
 main .a{font-size:.5em;line-height:1.15;padding:.2em 0}
-main .a.small{font-size:19px;padding:5px 0}
 #sug{flex:none;display:flex;gap:6px;height:54px;padding:8px 12px 0;overflow:hidden;font-size:17px}
 #sug button{flex:1 0 auto;max-width:60%;border:2px solid var(--line);border-radius:8px;background:var(--bg);font-weight:700;white-space:nowrap;padding:0 8px}
 #sug p{margin:auto 0;color:var(--soft);font-size:15px}
@@ -68,33 +53,10 @@ textarea{width:100%;min-height:84px;font:inherit;font-size:17px;padding:10px;bor
 #hist{display:grid;gap:0}
 #hist button{border:0;border-bottom:1px solid var(--line);border-radius:0;text-align:left;padding:10px 0;font-size:18px;overflow-wrap:anywhere}
 #hist small{display:block;color:var(--soft);font-weight:400;font-size:14px}
-#start .in{min-height:100%;grid-template-rows:auto auto 1fr auto auto;gap:10px;padding-bottom:0}
-#start h1{outline:0}
-#pals{display:grid;gap:4px;grid-auto-rows:minmax(44px,1fr)}
-#start #pals button{border:3px solid transparent;border-radius:12px;padding:3px;background:none}
-#start #pals button[aria-checked=true]{border-color:var(--ink)}
-#pals div{height:100%;display:grid;grid-template-columns:1fr 1fr;position:relative;border-radius:7px;overflow:hidden;box-shadow:0 0 0 1px var(--line);font-size:21px}
-#pals div span{display:grid;place-items:center;background:var(--l);color:var(--lt)}
-#pals div span+span{background:var(--r);color:var(--rt)}
-#pals [aria-checked=true] div::after{content:"✓";position:absolute;inset:0;margin:auto;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--bg);color:var(--ink);font-size:20px}
-#start #how{text-align:left;border-color:var(--line);padding:4px 14px}
-#how small,#modes small{display:block;font-weight:400;font-size:14px;line-height:1.35;color:var(--soft)}
-#modes{display:grid;gap:8px}
-#modes button{display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:center;text-align:left;padding:10px;border-color:var(--line);line-height:1.3}
-#modes button[aria-checked=true]{border-color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
-#modes [aria-checked=true] b::before{content:"✓ "}
-.ico{width:44px;height:62px;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:2px;border:2px solid var(--soft);border-radius:6px;overflow:hidden;background:var(--line)}
-.ico .l{background:var(--l)}.ico .r{background:var(--r)}
-.ico i.u,.ico i.s{grid-column:1/3;background:var(--u)}.ico i.s{background:var(--bg)}
-.ico.u,.ico.s{grid-auto-rows:auto}.ico.u{grid-template-rows:12px 1fr 12px 8px}.ico.s:not(.u){grid-template-rows:1fr 8px}
-.ico .w::before{content:"";display:block;height:4px;margin:7px 4px 0;background:var(--lt)}.ico .r.w::before{background:var(--rt)}
-.bar{position:sticky;bottom:0;background:var(--bg);padding:4px 0 max(14px,env(safe-area-inset-bottom,0px))}
-#start #begin{width:100%;min-height:60px;font-size:22px;background:var(--ink);color:var(--bg)}
 .note{color:var(--soft);font-size:15px}
 #warn{border:2px solid #e0115f;border-radius:8px;padding:10px}
 [hidden]{display:none!important}
-@media(max-height:640px){#pals{grid-auto-rows:minmax(40px,1fr);gap:2px}}
-@media(orientation:landscape) and (max-height:500px){header{display:flex;gap:16px;align-items:center;padding-block:4px}#msg{flex:1;max-height:2.4em}#cur{margin:0}footer{padding-block:4px}footer button{min-height:44px}#pals{grid-template-columns:1fr 1fr}
+@media(orientation:landscape) and (max-height:500px){header{display:flex;gap:16px;align-items:center;padding-block:4px}#msg{flex:1;max-height:2.4em}#cur{margin:0}footer{padding-block:4px}footer button{min-height:44px}
 #sug{height:46px;padding-top:4px}main.four{grid-template:"l u r" minmax(0,1fr) "l d r" minmax(0,1.2fr)/1fr 1.5fr 1fr}}
 </style>
 </head>
@@ -116,23 +78,16 @@ textarea{width:100%;min-height:84px;font:inherit;font-size:17px;padding:10px;bor
   <button id="more" type="button">Meniu</button>
 </footer>
 
-<dialog id="start" aria-labelledby="hello"><div class="in">
-  <h1 id="hello" tabindex="-1" autofocus>Alege culorile</h1>
-  <p>Arată-i-le pe rând și păstreaz-o pe cea la care se uită cel mai ușor.</p>
-  <div id="pals" role="radiogroup" aria-labelledby="hello"></div>
-  <button id="how" type="button"><small>Cum scrie (atinge ca să schimbi)</small><span id="howName"></span></button>
-  <div class="bar"><button id="begin" type="button">Începe</button></div>
-</div></dialog>
-
 <dialog id="menu"><div class="in">
   <div class="top"><h1>Meniu</h1><button id="close" type="button">Închide</button></div>
-  <h2 id="hm">Cum scrie</h2>
-  <p>Alege ce i se potrivește. Textul scris rămâne când schimbi varianta.</p>
-  <div id="modes" role="radiogroup" aria-labelledby="hm"></div>
   <h2>Cum se folosește</h2>
-  <ol id="steps"></ol>
-  <p class="note">Nu există limită de timp. Vă puteți opri oricând, textul rămâne pe ecran. Aplicația nu înlocuiește soneria sau chemarea personalului medical.</p>
-  <button id="colors" type="button">Schimbă culorile</button>
+  <ol>
+    <li>Stai lângă cel care scrie, nu în fața lui.</li>
+    <li>Atinge partea spre care arată: capul la stânga sau la dreapta, ochii mult peste sau mult sub telefon. Repetați până apare litera.</li>
+    <li>Când un cuvânt se colorează, citește-&#8288;l cu voce tare. Dacă face semn că da, atinge-&#8288;l.</li>
+    <li>Cuvântul e gata: atinge ✓. Mesajul e gata: „Rostește”. Ai greșit: „Înapoi”.</li>
+  </ol>
+  <p class="note">Aplicația nu înlocuiește soneria pentru asistente.</p>
   <h2>Mesaje spuse</h2>
   <div id="hist"></div>
   <h2>Cuvintele noastre</h2>
@@ -168,12 +123,10 @@ grijă grija aveți_grijă ai_grijă mândru mândră noroc speranță curaj ră
 // Ce urmează de obicei după un cuvânt ("" = începutul mesajului).
 const NEXT={"":"vreau|mă doare|mi-e|nu|te rog|vă iubesc|când|da|unde|nu vreau|mă gândesc|mama|am nevoie|cum|mulțumesc|eu|ce|mă simt|spune|aș|sunt",
 "vreau":"să|apă|acasă|la|liniște|muzică|un|o|aer","mi-e":"dor|frig|sete|foame|somn|cald|teamă|rău|greu|greață|bine|milă|poftă|frică","dor":"de","doare":"capul|spatele|piciorul|mâna|gâtul|burta|pieptul|umărul|tot|foarte|puțin","de":"casă|voi|mama|tine|copii|la|ajutor|aer|apă|afară|acasă|mine","să":"mă|dorm|vă|merg|vin|plec|vorbesc|beau|mănânc|știu|văd|stau|te|fie|nu|spun|aud|vii|stai|veniți|fiți","mă":"doare|simt|gândesc|bucur|tem|uit|odihnesc|întoarceți|ajuți|ridicați|spală","simt":"bine|rău|mai|singur|obosit|că|greu","nu":"vreau|pot|știu|mă|mai|înțeleg|mi-e|te|vă|este|sunt|am|plânge|pleca","pot":"să|respira|dormi|vorbi|mai","te rog":"să|vino|ajută|stai|spune|nu|deschide","când":"merg|vine|plec|vii|vin|veniți|mă|pot","merg":"acasă|la|mai|afară","vine":"doctorul|mama|acasă","la":"voi|mama|tine|televizor|ce|geam|toaletă|baie|casă|telefon|doctor|copii|bani","gândesc":"la|că","ce":"faci|faceți|mai|este|zi|s-a|se|am|a","ce mai":"faci","mai":"bine|mult|puțin|încet|repede|tare|sus|jos|stai|pot|vreau|vii|târziu","sunt":"obosit|bine|bucuros|trist|supărat|aici|mândru|singur|îngrijorat|fericit|foarte","foarte":"mult|bine|rău|tare|obosit|greu|frumos","unde":"este|sunt|mă|e|sunteți","cum":"se|este|vă|te|mă|a|merge","am":"nevoie|mâncat|dormit|fost|vrut|înțeles|o|un|febră|visat","nevoie":"de|să","ai":"grijă|venit|mâncat|fost|dormit","grijă":"de","mama":"este|mea|să|vine|face|ta","iubesc":"pe|mult|foarte","mulțumesc":"pentru|că|mult|mama","pentru":"că|tot|voi|tine|mama","aș":"vrea|bea|mânca","vrea":"să","spune":"mamei|că|ce|doctorului","vă":"iubesc|rog|mulțumesc|simt|văd|aud|aștept","te":"iubesc|rog|aud|aștept|văd|simt","nu mă":"doare","și":"eu|mama|mă|voi|mi-e|pe|nu","este":"bine|rău|frig|cald|greu|foarte|mama|prea","în":"pat|spate|casă|grădină|cap|curte","pe":"spate|voi|tine|mine|partea|toți|mama","cu":"voi|mama|mine|doctorul|tine|copiii|capul|mașina","să mă":"întoarceți|ridicați|ajuți|odihnesc|spălați","partea":"stângă|dreaptă","deschide":"geamul|televizorul|ușa","bună":"ziua|dimineața","dormit":"bine|rău|puțin","că":"nu|sunt|mă|vă|mi-e|este|voi|mama","dacă":"nu|vreți|pot|mă|vine","se":"simte|face|întâmplă|poate","o":"să|cafea|pernă|pătură|pauză","un":"ceai|film|suc|doctor","prea":"cald|frig|tare|mult|obosit|sus|jos"};
-const UNI={e:115,i:100,a:130,r:68,n:64,u:62,t:64,c:53,l:45,s:53,o:41,d:35,m:31,p:32,v:12,f:12,g:10,b:11,z:7,h:5,j:2,x:1,k:1,y:.7,w:.5,q:.3};
-const AZ=[...'abcdefghijklmnopqrstuvwxyz'];
 const norm=s=>s.toLowerCase().normalize('NFD').replace(/[^a-z]/g,'');
 const lastWords=(words,n)=>words.join(' ').toLowerCase().split(' ').slice(-n).join(' ');
-const uniSum=AZ.reduce((s,c)=>s+UNI[c],0);
-let vocab=[],pairs={};
+const get=(o,k)=>Object.hasOwn(o,k)?o[k]:undefined; // „constructor” e și cuvânt, și proprietate a oricărui obiect JavaScript
+let vocab=[];
 function buildVocab(own,learn){ // own: cuvinte adăugate de familie; learn: {cuvânt: de câte ori}
   const m=new Map();
   WORDS.forEach((w,i)=>{if(!m.has(w))m.set(w,1/(i+12))});
@@ -181,48 +134,20 @@ function buildVocab(own,learn){ // own: cuvinte adăugate de familie; learn: {cu
   own.forEach(w=>{const l=w.toLowerCase();m.delete(l);m.set(w,.03)});
   for(const w in learn){const key=[...m.keys()].find(k=>k.toLowerCase()===w)||w;m.set(key,(m.get(key)||.001)+Math.min(learn[w],15)*.004)}
   vocab=[...m].map(([w,f])=>({w,f,n:norm(w)})).filter(x=>x.n);
-  pairs={};
-  for(const v of vocab)for(let i=0;i<v.n.length-1;i++){const p=pairs[v.n[i]]??={};p[v.n[i+1]]=(p[v.n[i+1]]||0)+v.f}
 }
-// Lista de opțiuni, în ordine: cuvinte sugerate, A-Z, terminare, ștergere. Fiecare are o pondere.
-function makeItems(words,prefix,learn2={},sugg=true){ // sugg: arată și cuvinte întregi
+// Cel mult trei cuvinte propuse după ce s-a scris până acum (p = cât de probabil e fiecare) și cuvântul început, cu diacritice dacă e cunoscut.
+function suggest(words,prefix,learn2={}){
   const boost=new Map();
   const keys=words.length?[lastWords(words,1),lastWords(words,2)]:[''];
-  for(const k of new Set(keys)){(NEXT[k]||'').split('|').forEach((w,i)=>w&&boost.set(w.toLowerCase(),(boost.get(w.toLowerCase())||0)+.5/(i+2)));
-    const l=learn2[k];if(l)for(const w in l)boost.set(w,(boost.get(w)||0)+Math.min(l[w],10)*.08)}
+  for(const k of new Set(keys)){(get(NEXT,k)||'').split('|').forEach((w,i)=>w&&boost.set(w.toLowerCase(),(boost.get(w.toLowerCase())||0)+.5/(i+2)));
+    const l=get(learn2,k);if(l)for(const w in l)boost.set(w,(boost.get(w)||0)+Math.min(l[w],10)*.08)}
   const prev=words.length?words[words.length-1].toLowerCase():'';
   const c=vocab.filter(v=>v.n.startsWith(prefix)&&!(prefix===''&&v.w.toLowerCase()===prev)).map(v=>({...v,p:v.f+(boost.get(v.w.toLowerCase())||0)}));
-  const tot=c.reduce((s,v)=>s+v.p,0);
+  const tot=c.reduce((s,v)=>s+v.p,0),conf=tot?.86*tot/(tot+.004):0; // conf: cât ne bazăm pe dicționar
   c.sort((a,b)=>b.p-a.p);
-  const top=!sugg?[]:c.slice(0,3).filter(v=>v.p/tot>=.035||v.n===prefix);
-  const exact=c.find(v=>v.n===prefix);if(sugg&&prefix&&exact&&!top.includes(exact))top[Math.min(2,top.length)]=exact;
-  const conf=tot?.86*tot/(tot+.004):0; // cât ne bazăm pe dicționar
-  const next={};for(const v of c)if(!top.includes(v)&&v.n.length>prefix.length)next[v.n[prefix.length]]=(next[v.n[prefix.length]]||0)+v.p;
-  const pr=pairs[prefix.slice(-1)]||{},prs=Object.values(pr).reduce((a,b)=>a+b,0);
-  const items=top.map(v=>({t:'w',v:v.w,p:conf*v.p/tot}));
-  for(const a of AZ){
-    const uni=UNI[a]/uniSum,bi=prefix&&prs?.6*(pr[a]||0)/prs+.4*uni:uni;
-    items.push({t:'l',v:a,p:(tot?conf*(next[a]||0)/tot:0)+(1-conf)*(.85*bi+.15/26)});
-  }
-  if(prefix)items.push({t:'done',v:'gata cuvântul',w:exact?.w||prefix,p:.03+(1-conf)*.12+(!sugg&&exact?conf*exact.p/tot:0)}); // w: forma cu diacritice
-  else if(words.length)items.push({t:'speak',v:'spune mesajul',p:words.length>1?.14:.06});
-  if(prefix||words.length)items.push({t:'del',v:prefix?'șterge litera':'șterge cuvântul',p:.03});
-  return items;
-}
-// Arborele care păstrează ordinea alfabetică și cere, în medie, cele mai puține mișcări.
-function makeTree(items){
-  const n=items.length,P=[0],big=n>15&&!items.some(x=>x.t==='w'); // big: cel mult 15 alegeri pe o parte, ca literele să rămână mari
-  items.forEach((x,i)=>P.push(P[i]+Math.max(x.p,.002)));
-  const C=Array.from({length:n},()=>Array(n).fill(0)),K=Array.from({length:n},()=>Array(n).fill(0));
-  for(let len=2;len<=n;len++)for(let i=0,j;(j=i+len-1)<n;i++){
-    let b=Infinity,k0=i;for(let k=i;k<j;k++){if(big&&len===n&&Math.max(k-i+1,j-k)>15)continue;const c=C[i][k]+C[k+1][j];if(c<b){b=c;k0=k}}
-    C[i][j]=b+P[j+1]-P[i];K[i][j]=k0}
-  return K;
-}
-function descend(items,path){ // path: șir de 'L'/'R' -> intervalul rămas
-  const K=makeTree(items);let i=0,j=items.length-1;
-  for(const d of path){if(i===j)break;const k=K[i][j];if(d==='L')j=k;else i=k+1}
-  return {i,j,k:i<j?K[i][j]:i};
+  const top=c.slice(0,3).filter(v=>v.p/tot>=.035||v.n===prefix),exact=c.find(v=>v.n===prefix);
+  if(prefix&&exact&&!top.includes(exact))top[Math.min(2,top.length)]=exact;
+  return {list:top.map(v=>({v:v.w,p:conf*v.p/tot})),word:exact?.w||prefix};
 }
 const ASK=/^(când|unde|cine|cum|de ce|ce|cât|câte|câți|care|cui)(\s|$)/i;
 function sentence(words){let s=words.join(' ').trim();if(!s)return'';s=s[0].toUpperCase()+s.slice(1);return s+(ASK.test(s)?'?':'.')}
@@ -241,31 +166,20 @@ function worth(list,each=.1,all=.35){const a=list.filter(x=>x.p>=each);return a.
 {
 const $=i=>document.getElementById(i),KEY='scrie-cu-capul';
 const load=k=>{try{return JSON.parse(localStorage.getItem(KEY+k))}catch{return null}},store=(k,v)=>{try{localStorage.setItem(KEY+k,JSON.stringify(v))}catch{}};
-const set={sayPick:true,sayGroups:false,rate:.9,own:'',pal:'rosu',mode:'ochi',...load('-set')};
+const set={sayPick:true,sayGroups:false,rate:.9,own:'',...load('-set')};
 const mem={hist:[],learn:{},learn2:{},...load('-mem')};
-let s={words:[],prefix:'',path:'',end:false,seen:[],...load('-now')},undo=load('-undo')||[],items=[],parts={},ask=[],lastTap=0; // s.seen: cuvinte colorate deja, la care nu s-a răspuns cu da
+const blank=()=>({words:[],prefix:'',path:'',end:false,seen:[]}); // seen: cuvinte colorate deja, la care nu s-a răspuns cu da
+let s={...blank(),...load('-now')},undo=load('-undo')||[],sug,parts={},ask=[],lastTap=0;
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const rebuild=()=>buildVocab(set.own.split(/[,\n;]/).map(x=>x.trim()).filter(Boolean),mem.learn);
 
-// Variantele de scris, alese din Meniu. m = mișcări pe cuvânt, medie calculată pe 50 de propoziții.
-const MODES={
-  ochi:{four:true,strip:true,m:'7–8',n:'Capul și ochii, cu cuvinte jos',d:'Capul la stânga sau la dreapta, ochii sus sau jos. Fiecare literă stă mereu în același loc.'},
-  cap:{strip:true,m:'10–11',n:'Doar capul, cu cuvinte jos',d:'Capul la stânga sau la dreapta. Cuvintele propuse stau sub litere, pentru însoțitor.'},
-  mix:{mix:true,m:'12–13',n:'Doar capul, cu cuvinte printre litere',d:'Alege direct și cuvinte întregi, fără semne pentru da și nu. Literele sunt mai mici.'},
-  litere:{m:'17–18',n:'Doar capul, doar litere',d:'Pe ecran sunt doar litere, fără niciun cuvânt propus.'}
-};
-if(!Object.hasOwn(MODES,set.mode))set.mode='ochi';
-const steps=M=>[
-  'Stai lângă persoana care scrie, nu în fața ei. Amândoi vedeți ecranul din aceeași parte.',
-  M.strip&&'Stabiliți semnele pentru da și nu, de exemplu degetul mare și arătătorul.',
-  M.four?'Ea caută litera și face semn spre partea în care se află: capul la stânga sau la dreapta, ochii sus sau jos. Sus înseamnă mult peste telefon, jos înseamnă mult sub el.':'Ea caută litera dorită și întoarce puțin capul spre partea în care se află.',
-  M.four?'Atinge acea parte. După două sau trei semne, litera este aleasă.':'Atinge acea parte. Grupul se împarte din nou, până rămâne o singură alegere.',
-  M.strip&&'Sub litere apar cuvinte propuse. Când un cuvânt se colorează, citește-l cu voce tare. Dacă face semn că da, atinge-l. Dacă nu, continuați cu litera următoare.',
-  M.strip&&'Cuvântul cu ✓ este cel scris până acum. Atinge-l când e gata.',
-  'Ai atins greșit? Apasă „Înapoi”. Fiecare apăsare anulează o mișcare.',
-  M.strip&&'Când mesajul e gata, apasă „Rostește”.',
-  M.four&&'Dacă mișcarea ochilor se vede greu, stabiliți alt semn pentru sus și pentru jos sau alegeți o variantă doar cu capul.'
-].filter(Boolean);
+// Versiunile vechi aveau și alte feluri de a scrie. Pașii neterminați de acolo nu se potrivesc aici: rămân doar literele și cuvintele.
+if(set.mode!=='ochi'){
+  const clean=x=>({...blank(),...x,path:'',seen:[]}),now=JSON.stringify(s=clean(s));
+  undo=undo.map(x=>JSON.stringify(clean(JSON.parse(x)))).filter((x,i,a)=>x!==a[i+1]);
+  while(undo.at(-1)===now)undo.pop();
+  set.mode='ochi';store('-set',set);
+}
 
 // Voce
 let voice=null;
@@ -277,79 +191,70 @@ if(synth){pickVoice();synth.addEventListener?.('voiceschanged',pickVoice)}else $
 // Desen
 const NAME={U:'Sus',L:'Stânga',R:'Dreapta',D:'Jos'},ARROW={U:'↑',L:'←',R:'→',D:'↓'};
 function fill(btn,list){
-  const box=btn.querySelector('.box');box.textContent='';
-  list.filter(x=>x.t==='w').forEach(x=>box.append(el('div','w',x.v)));
-  const L=list.filter(x=>x.t==='l');
-  let g;if(L.length){g=el('div','g');L.forEach(x=>g.append(el('span','',x.v.toUpperCase())));box.append(g)}
-  list.filter(x=>!'wl'.includes(x.t)).forEach(x=>box.append(el('div',g?'a small':'a',x.v)));
-  // Cele mai mari litere care încap. În patru direcții așezarea e fixă, altfel încearcă mai multe coloane.
-  const n=L.length,four=btn.parentNode.classList.contains('four'),fix=four&&('UD'.includes(btn.id)?(n>5?4:n):n>4?3:Math.min(n,2));
-  const fits=(c,f)=>{if(g)g.style.gridTemplateColumns=`repeat(${c},max-content)`;box.style.fontSize=f+'px';const a=box.firstChild,b=box.lastChild;return!a||b.offsetTop+b.offsetHeight-a.offsetTop<=box.clientHeight&&box.scrollWidth<=box.clientWidth};
-  let bc=fix||1,bf=14;
-  for(let c=bc;c<=(fix||(g?Math.min(4,n):1));c++){const mn=Math.ceil(bf*1.08);if(!fits(c,mn))continue;let lo=mn,hi=four?120:170;while(lo<hi){const m=Math.ceil((lo+hi)/2);if(fits(c,m))lo=m;else hi=m-1}bf=lo;bc=c}
-  fits(bc,bf);
-  btn.setAttribute('aria-label',NAME[btn.id]+': '+list.map(x=>x.v).join(', '));
+  const box=btn.querySelector('.box'),n=list.length;box.textContent='';
+  btn.setAttribute('aria-label',NAME[btn.id]+': '+list.join(', '));
+  if(!n)return;
+  const x=el('div',s.end?'a':'g',s.end?list[0]:null);box.append(x);
+  if(!s.end){ // numărul de coloane e fix, ca literele să nu-și schimbe locul
+    list.forEach(v=>x.append(el('span','',v.toUpperCase())));
+    x.style.gridTemplateColumns=`repeat(${'UD'.includes(btn.id)?(n>5?4:n):n>4?3:Math.min(n,2)},max-content)`;
+  }
+  // Cele mai mari litere care încap.
+  const fits=f=>{box.style.fontSize=f+'px';return x.offsetHeight<=box.clientHeight&&box.scrollWidth<=box.clientWidth};
+  let lo=14,hi=s.end?170:120;while(lo<hi){const m=Math.ceil((lo+hi)/2);if(fits(m))lo=m;else hi=m-1}
+  fits(lo);
 }
 // Cuvintele propuse: sub litere, pentru însoțitor. Primul, cu ✓, este cuvântul scris până acum.
-function drawSug(M){
-  const h=$('sug');h.textContent='';ask=[];h.hidden=!M.strip||s.end;if(h.hidden)return;
-  const w=makeItems(s.words,s.prefix,mem.learn2,true).filter(x=>x.t==='w'),done=items.find(x=>x.t==='done');ask=worth(w).map(x=>x.v).filter(v=>!s.seen.includes(v));
-  const list=done?[done,...w.filter(x=>x.v!==done.w)]:s.words.length?w:[];
+function drawSug(){
+  const h=$('sug');h.textContent='';h.hidden=s.end;ask=[];
+  sug=suggest(s.words,s.prefix,mem.learn2);if(s.end)return;
+  const hot=worth(sug.list).map(x=>x.v).filter(v=>!s.seen.includes(v)),other=sug.list.map(x=>x.v);
+  const list=s.prefix?[sug.word,...other.filter(v=>v!==sug.word)]:s.words.length?other:[];
   if(!list.length)h.append(el('p','','Aici apar cuvinte propuse'));
-  for(const x of list){
-    const v=x.w||x.v,b=el('button',ask.includes(v)?'ask':'',(x.t==='done'?'✓ ':'')+v);b.type='button';
-    if(x.t==='done')b.setAttribute('aria-label','Gata cuvântul: '+v);
-    b.onclick=()=>act(()=>choose(x));h.append(b);
-  }
+  list.forEach((v,i)=>{
+    const done=s.prefix&&!i,b=el('button',hot.includes(v)?'ask':'',(done?'✓ ':'')+v);b.type='button';
+    if(done)b.setAttribute('aria-label','Gata cuvântul: '+v);
+    b.onclick=()=>act(()=>{s.words.push(v);s.prefix=s.path='';s.seen=[];return say(v)});h.append(b);
+  });
   const over=()=>h.scrollWidth>h.clientWidth;h.style.fontSize='';
   for(let f=17;over()&&f>13;)h.style.fontSize=--f+'px';
   while(over()&&h.children.length>1)h.lastChild.remove();
+  ask=list.slice(0,h.children.length).filter(v=>hot.includes(v));
 }
-const groupText=l=>{const w=l.filter(x=>x.t!=='l').map(x=>x.v),a=l.filter(x=>x.t==='l').map(x=>x.v);return[...w,a.length>4?`de la ${a[0]} la ${a.at(-1)}`:a.join(', ')].filter(Boolean).join(', ')};
 function draw(){
-  const M=MODES[set.mode],four=!!M.four&&!s.end;
-  items=s.end?[{t:'new',v:'mesaj nou',p:.5},{t:'cont',v:'mai scriu',p:.5}]:makeItems(s.words,s.prefix,mem.learn2,!!M.mix);
-  if(four)parts=Object.fromEntries(zones(s.path).map((z,i)=>[DIRS[i],[...z].map(v=>({t:'l',v}))]));
-  else{const all=M.strip&&!s.end?items.filter(x=>x.t==='l'):items,g=descend(all,s.path);parts={L:all.slice(g.i,g.k+1),R:all.slice(g.k+1,g.j+1)}}
-  const m=$('msg');m.textContent=s.words.length?(s.end?sentence(s.words):s.words.join(' ').replace(/^./,c=>c.toUpperCase())):M.four?'Capul sau ochii spre literă':'Întoarce capul spre litera dorită';
+  parts=s.end?{L:['mesaj nou'],R:['mai scriu']}:Object.fromEntries(zones(s.path).map((z,i)=>[DIRS[i],[...z]]));
+  const m=$('msg');m.textContent=s.end?sentence(s.words):s.words.join(' ').replace(/^./,c=>c.toUpperCase())||'Capul sau ochii spre literă';
   m.classList.toggle('empty',!s.words.length);m.scrollTop=m.scrollHeight;
   const c=$('cur');c.textContent='';
   [...s.prefix].forEach(x=>c.append(el('b','',x.toUpperCase())));
-  document.querySelector('header').classList.toggle('one',!s.prefix&&!four); // un singur rând cât timp nu e niciun cuvânt început; în patru direcții înălțimea rămâne fixă, ca literele să nu se miște
   if(!s.end)c.append(el('i'));
   if(s.path)c.append(el('span','',[...s.path].map(d=>ARROW[d]).join('')));
-  drawSug(M);
-  document.querySelector('main').classList.toggle('four',four);$('U').hidden=$('D').hidden=!four;
+  document.querySelector('header').classList.toggle('one',s.end);
+  drawSug();
+  document.querySelector('main').classList.toggle('four',!s.end);$('U').hidden=$('D').hidden=s.end;
   for(const d in parts)fill($(d),parts[d]);
   $('undo').disabled=!undo.length;$('say').disabled=!s.words.length&&!s.prefix;
   store('-now',s);store('-undo',undo);
 }
+const groupText=l=>l.length>4?`de la ${l[0]} la ${l.at(-1)}`:l.join(', ');
 const readGroups=q=>{if(set.sayGroups)speak(Object.keys(parts).filter(d=>parts[d].length).map(d=>`${NAME[d]}: ${groupText(parts[d])}.`).join(' '),q)};
 
 // Acțiuni
 const snap=()=>{undo.push(JSON.stringify(s));if(undo.length>200)undo.shift()};
+const say=v=>{if(set.sayPick){speak(v);return true}};
 function finish(){
-  if(s.prefix){s.words.push(items.find(x=>x.t==='done')?.w||s.prefix);s.prefix=''}
-  s.path='';s.end=true;s.seen=[];
+  if(s.prefix)s.words.push(sug.word);
+  Object.assign(s,{prefix:'',path:'',end:true,seen:[]});
   const t=sentence(s.words);
   if(mem.hist[0]?.t!==t){
     mem.hist.unshift({t,d:Date.now()});mem.hist.length=Math.min(mem.hist.length,300);
-    let prev='';for(const w of s.words){const k=w.toLowerCase();mem.learn[k]=(mem.learn[k]||0)+1;(mem.learn2[prev]??={})[k]=(mem.learn2[prev][k]||0)+1;prev=lastWords([k],1)}
+    let prev='';for(const w of s.words){
+      const k=w.toLowerCase(),after=mem.learn2[prev]=get(mem.learn2,prev)||{};
+      mem.learn[k]=(get(mem.learn,k)||0)+1;after[k]=(get(after,k)||0)+1;prev=lastWords([k],1);
+    }
     store('-mem',mem);rebuild();
   }
   speak(t);
-}
-function choose(x){
-  s.path='';let say=x.v;
-  s.seen=x.t==='l'?[...s.seen,...ask]:[];
-  if(x.t==='l')s.prefix+=x.v;
-  else if(x.t==='w'){s.words.push(x.v);s.prefix=''}
-  else if(x.t==='done'){say=x.w;s.words.push(x.w);s.prefix=''}
-  else if(x.t==='del'){say='șters';if(s.prefix)s.prefix=s.prefix.slice(0,-1);else s.words.pop()}
-  else if(x.t==='speak'){finish();return true}
-  else if(x.t==='new')s={words:[],prefix:'',path:'',end:false,seen:[]};
-  else if(x.t==='cont')s.end=false;
-  if(set.sayPick){speak(say);return true}
 }
 function act(f){
   const now=performance.now();if(now-lastTap<350)return;lastTap=now; // apăsări duble din greșeală
@@ -361,56 +266,20 @@ function go(d){
   const z=parts[d];if(!z?.length)return;
   act(()=>{
     const b=$(d);b.classList.add('hit');setTimeout(()=>b.classList.remove('hit'),140);
-    s.path+=d;return z.length===1&&choose(z[0]);
+    if(s.end){if(d==='L')s=blank();else s.end=false;return say(z[0])}
+    s.path+=d;if(z.length>1)return;
+    s.prefix+=z[0];s.path='';s.seen=[...s.seen,...ask];return say(z[0]);
   });
 }
 for(const d of DIRS)$(d).onclick=()=>go(d);
-$('undo').onclick=()=>{if(!undo.length)return;s=JSON.parse(undo.pop());synth?.cancel();draw();readGroups()};
+$('undo').onclick=()=>{if(!undo.length)return;s={...blank(),...JSON.parse(undo.pop())};synth?.cancel();draw();readGroups()};
 $('say').onclick=()=>{if(s.end)speak(sentence(s.words));else{snap();finish();draw()}};
 addEventListener('keydown',e=>{if(document.querySelector('dialog[open]')||e.repeat)return;const d={ArrowUp:'U',ArrowLeft:'L',ArrowRight:'R',ArrowDown:'D'}[e.key];if(d)go(d);else if(e.key==='Backspace')$('undo').click();else return;e.preventDefault()});
-
-// Culori, la fiecare pornire
-const PALS={rosu:['Roșu','Albastru'],negrugalben:['Negru','Galben'],albastrugalben:['Albastru','Galben'],negrualb:['Negru','Alb'],verdecrem:['Verde','Crem'],marocrem:['Maro','Crem'],negrugri:['Negru','Gri']};
-function usePal(k){
-  if(!Object.hasOwn(PALS,k))k='rosu';
-  set.pal=k;document.documentElement.dataset.pal=k;
-  for(const b of $('pals').children)b.setAttribute('aria-checked',b.dataset.k===k);
-}
-for(const k in PALS){
-  const b=el('button'),d=el('div');b.type='button';b.dataset.k=k;d.dataset.pal=k;b.setAttribute('role','radio');b.setAttribute('aria-label',PALS[k].join(' și ').toLowerCase());
-  PALS[k].forEach(x=>d.append(el('span','',x)));b.append(d);b.onclick=()=>{usePal(k);store('-set',set)};$('pals').append(b);
-}
-const showStart=()=>{if(!$('start').open)$('start').showModal();$('start').scrollTop=0};
-$('begin').onclick=()=>$('start').close();
-$('start').addEventListener('close',()=>{lastTap=performance.now();draw()});
-$('colors').onclick=()=>{$('menu').close();showStart()};
-usePal(set.pal);
-
-// Variante de scris
-function useMode(k){
-  set.mode=k;$('howName').textContent=MODES[k].n;
-  for(const b of $('modes').children)b.setAttribute('aria-checked',b.dataset.k===k);
-  $('steps').replaceChildren(...steps(MODES[k]).map(x=>el('li','',x)));
-}
-// Pașii neterminați țin de varianta în care au fost făcuți: la schimbare rămân doar literele și cuvintele.
-function dropPaths(){
-  s.path='';s.seen=[];const now=JSON.stringify(s);
-  undo=undo.map(x=>JSON.stringify({...JSON.parse(x),path:'',seen:[]})).filter((x,i,a)=>x!==a[i+1]);
-  while(undo.at(-1)===now)undo.pop();
-}
-for(const k in MODES){
-  const M=MODES[k],b=el('button'),i=el('span','ico'+(M.four?' u':'')+(M.strip?' s':'')),x=el('span');b.type='button';b.dataset.k=k;b.setAttribute('role','radio');i.setAttribute('aria-hidden','true');
-  if(M.four)i.append(el('i','u'));i.append(el('i',M.mix?'l w':'l'),el('i',M.mix?'r w':'r'));if(M.four)i.append(el('i','u'));if(M.strip)i.append(el('i','s'));
-  x.append(el('b','',M.n),el('small','',M.d),el('small','',`Cam ${M.m} mișcări pe cuvânt.`));b.append(i,x);
-  b.onclick=()=>{if(k===set.mode)return;useMode(k);dropPaths();store('-set',set)};$('modes').append(b);
-}
-useMode(set.mode);
-if(!load('-set')?.mode){dropPaths();store('-set',set)}
 
 // Meniu
 function drawHist(){const h=$('hist');h.textContent='';if(!mem.hist.length)h.append(el('p','note','Aici apar mesajele, după ce sunt rostite. Se păstrează doar pe acest telefon.'));
   mem.hist.forEach(x=>{const b=el('button','',x.t);b.type='button';b.append(el('small','',new Date(x.d).toLocaleString('ro-RO',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})));b.onclick=()=>speak(x.t);h.append(b)})}
-$('more').onclick=$('how').onclick=()=>{drawHist();$('menu').showModal();$('menu').scrollTop=0};
+$('more').onclick=()=>{drawHist();$('menu').showModal();$('menu').scrollTop=0};
 $('close').onclick=()=>$('menu').close();
 $('menu').addEventListener('close',()=>{rebuild();draw()});
 for(const k of['sayPick','sayGroups']){$(k).checked=set[k];$(k).onchange=()=>{set[k]=$(k).checked;store('-set',set)}}
@@ -418,7 +287,7 @@ for(const k of['rate','own']){$(k).value=set[k];$(k).oninput=()=>{set[k]=$(k).va
 $('test').onclick=()=>speak('Bună ziua. Așa se aude vocea mea.');
 let wake;const keep=async()=>{try{if(document.visibilityState==='visible')wake=await navigator.wakeLock?.request('screen')}catch{}};
 addEventListener('visibilitychange',keep);addEventListener('pointerdown',()=>{if(!wake||wake.released)keep()});
-rebuild();draw();showStart();
+rebuild();draw();
 const ro=new ResizeObserver(()=>draw());ro.observe(document.querySelector('main'));
 }
 </script>
